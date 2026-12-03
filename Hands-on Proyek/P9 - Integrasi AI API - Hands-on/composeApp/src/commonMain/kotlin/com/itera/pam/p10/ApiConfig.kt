@@ -14,7 +14,7 @@ package com.itera.pam.p10
 // lagi ambil dari server backend milikmu sendiri saat runtime. Di hands-on
 // ini kita pakai const val demi kesederhanaan, supaya fokus ke konsep
 // integrasi AI API-nya, bukan ke konfigurasi build.
-const val GEMINI_API_KEY = "YOUR_API_KEY_HERE"
+const val GEMINI_API_KEY = ""
 
 const val GEMINI_MODEL = "gemini-1.5-flash"
 const val GEMINI_BASE_URL = "https://generativelanguage.googleapis.com/v1beta/models"
