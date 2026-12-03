@@ -9,14 +9,15 @@ fun totalPerKategori(transaksi: List<Transaksi>): Map<String, Int> {
     // TODO 2: Untuk setiap grup, jumlahkan (sumOf) nominal-nya
     // Hasil akhir: Map<kategori, totalNominal>
 
-    return emptyMap()
+    return transaksi.groupBy { it.kategori }
+        .mapValues { (_, daftar) -> daftar.sumOf { it.nominal } }
 }
 
 fun transaksiById(transaksi: List<Transaksi>): Map<String, Transaksi> {
     // TODO 3: Buat Map dari List, dengan `id` transaksi sebagai key,
     //         menggunakan associateBy (agar bisa lookup transaksi via ID)
 
-    return emptyMap()
+    return transaksi.associateBy { it.id }
 }
 
 fun main() {
