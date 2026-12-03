@@ -4,12 +4,18 @@
 
 fun safeDivide(a: Int, b: Int): Int {
     // TODO 1: Bungkus pembagian a / b di dalam blok try
-    // TODO 2: Tangkap ArithmeticException, cetak pesan error yang jelas,
-    //         lalu kembalikan 0 sebagai nilai default
-    // TODO 3: Di blok finally, cetak "safeDivide($a, $b) selesai diproses"
-    //         (finally HARUS tetap jalan baik sukses maupun error)
-
-    return a / b // <-- baris ini akan melempar ArithmeticException saat b == 0
+    try {
+        return a / b
+    } catch (e: ArithmeticException) {
+        // TODO 2: Tangkap ArithmeticException, cetak pesan error yang jelas,
+        //         lalu kembalikan 0 sebagai nilai default
+        println("Error: Tidak bisa membagi dengan nol!")
+        return 0
+    } finally {
+        // TODO 3: Di blok finally, cetak "safeDivide($a, $b) selesai diproses"
+        //         (finally HARUS tetap jalan baik sukses maupun error)
+        println("safeDivide($a, $b) selesai diproses")
+    }
 }
 
 fun main() {
