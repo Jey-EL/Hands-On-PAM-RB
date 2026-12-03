@@ -9,7 +9,16 @@ subprojects {
         mavenCentral()
     }
 
+    tasks.withType<JavaCompile>().configureEach {
+        sourceCompatibility = "21"
+        targetCompatibility = "21"
+    }
+
     dependencies {
-        "implementation"("org.jetbrains.kotlinx:kotlinx-coroutines-core:1.8.0")
+        add("implementation", "org.jetbrains.kotlinx:kotlinx-coroutines-core:1.8.1")
+    }
+
+    tasks.withType<org.jetbrains.kotlin.gradle.tasks.KotlinCompile>().configureEach {
+        kotlinOptions.jvmTarget = "21"
     }
 }
