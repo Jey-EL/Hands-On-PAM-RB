@@ -11,11 +11,17 @@ fun main() {
     val product = Product("Kopi Susu", 18000)
 
     // TODO 1: Ambil KClass dari objek product, misal dengan `product::class`
-    // TODO 2: Cetak nama kelasnya dengan `.simpleName`
-    // TODO 3: Iterasi `memberProperties` dari KClass tersebut, cetak `.name`
-    //         setiap property (gunakan import kotlin.reflect.full.memberProperties di atas)
+    val kelas = product::class
 
-    // Kode kamu di sini...
+    // TODO 2: Cetak nama kelasnya dengan `.simpleName`
+    println("Kelas: ${kelas.simpleName}")
+
+    // TODO 3: Iterasi `memberProperties` dari KClass tersebut, cetak `.name`
+    //         setiap property (gunakan import kotlin.reflect.full.memberProperties)
+    println("Properties:")
+    kelas.memberProperties.forEach { property ->
+        println("- ${property.name}")
+    }
 
     // Output yang diharapkan:
     // Kelas: Product
