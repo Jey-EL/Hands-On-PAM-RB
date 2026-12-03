@@ -22,7 +22,16 @@ fun main() = runBlocking {
 
     val startTime = System.currentTimeMillis()
 
-    // Kode kamu di sini...
+    // Menjalankan kedua proses secara paralel
+    val profileDeferred = async { fetchUserProfile("123") }
+    val postsDeferred = async { fetchUserPosts("123") }
+
+    // Mengambil hasil kedua proses
+    val profile = profileDeferred.await()
+    val posts = postsDeferred.await()
+
+    println(profile)
+    println("Posts: $posts")
 
     val endTime = System.currentTimeMillis()
     println("Waktu: ${endTime - startTime}ms")
