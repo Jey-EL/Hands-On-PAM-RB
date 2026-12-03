@@ -32,7 +32,7 @@ fun buildPrompt(userInput: String): String {
     return "$systemInstruction\n\n$userInput"
 }
 
-private val mockRepository = MockAiRepository()
+private val mockRepository = RealAiRepository()
 
 @Composable
 fun Handson2Screen() {
