@@ -6,6 +6,8 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import org.koin.compose.koinInject
+import com.itera.pam.p9.di.GreetingRepository
 
 // Hands-on 3: Dependency Injection dengan Koin
 // Modul Koin (`appModule`) dan `initKoin()` sudah disiapkan di
@@ -19,8 +21,10 @@ import androidx.compose.ui.unit.dp
 
 @Composable
 fun Handson3Screen() {
+    val repository = koinInject<GreetingRepository>()
+
     Column(modifier = Modifier.padding(16.dp)) {
         Text("Hands-on 3: Dependency Injection dengan Koin")
-        Text("TODO: tampilkan pesan dari GreetingRepository di sini")
+        Text(repository.greeting())
     }
 }
