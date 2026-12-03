@@ -10,6 +10,7 @@ import org.koin.test.inject
 import kotlin.test.AfterTest
 import kotlin.test.BeforeTest
 import kotlin.test.Test
+import kotlin.test.assertNotNull
 
 // Hands-on 3: Koin DI Module
 // Tugas: pastikan `appModule` (package `di`) benar-benar bisa di-resolve oleh
@@ -17,12 +18,15 @@ import kotlin.test.Test
 class KoinModuleTest : KoinTest {
 
     // TODO 1: deklarasikan 2 property berikut:
-    // private val counter: Counter by inject()
-    // private val sessionLogger: SessionLogger by inject()
+    private val counter: Counter by inject()
+    private val sessionLogger: SessionLogger by inject()
 
     @BeforeTest
     fun setup() {
         // TODO 2: startKoin { modules(appModule) }
+        startKoin {
+            modules(appModule)
+        }
     }
 
     @AfterTest
@@ -33,6 +37,7 @@ class KoinModuleTest : KoinTest {
     @Test
     fun semuaDependencyDiAppModuleBerhasilDiResolve() {
         // TODO 3: assertNotNull(counter) dan assertNotNull(sessionLogger)
-        TODO("Lengkapi test resolusi Koin module")
+        assertNotNull(counter)
+        assertNotNull(sessionLogger)
     }
 }
